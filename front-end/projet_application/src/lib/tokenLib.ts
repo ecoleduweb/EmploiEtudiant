@@ -1,4 +1,4 @@
-import { currentUser, isLoggedIn } from "$lib";
+import { currentUser, isLoggedIn } from "#lib";
 import { goto } from "$app/navigation";
 import type { User } from "../Models/User";
 

@@ -1,19 +1,19 @@
 <script lang="ts">
-    import "../../styles/global.css"
-    import OfferDetail from "../../Components/JobOffer/OfferDetail.svelte"
-    import { onMount } from "svelte"
-    import Modal from "../../Components/Common/Modal.svelte"
-    import LoadingSpinner from "../../Components/Common/LoadingSpinner.svelte"
-    import TableOffer from "../../Components/JobOffer/TableOffer.svelte"
-    import { pushState } from "$app/navigation"
-    import type { JobOffer } from "../../Models/Offre"
-    import MultiSelect from "svelte-multiselect"
-    import Button from "../../Components/Inputs/Button.svelte"
-    import { fetchEmploymentSchedulesAsOptions } from "../../Service/EmploymentScheduleService"
-    import { fetchApprovedJobOffers } from "../../Service/JobOfferService"
-    import { fetchStudyProgramsAsOptions } from "../../Service/StudyProgramService"
-    import type { Option } from "../../Models/Option"
-    import { page } from "$app/state"
+    import "../../styles/global.css";
+    import OfferDetail from "../../Components/JobOffer/OfferDetail.svelte";
+    import { onMount } from "svelte";
+    import Modal from "../../Components/Common/Modal.svelte";
+    import LoadingSpinner from "../../Components/Common/LoadingSpinner.svelte";
+    import TableOffer from "../../Components/JobOffer/TableOffer.svelte";
+    import { goto } from "$app/navigation";
+    import type { JobOffer } from "../../Models/Offre";
+    import MultiSelect from "svelte-multiselect";
+    import Button from "../../Components/Inputs/Button.svelte";
+    import { fetchEmploymentSchedulesAsOptions } from "../../Service/EmploymentScheduleService";
+    import { fetchApprovedJobOffers } from "../../Service/JobOfferService";
+    import { fetchStudyProgramsAsOptions } from "../../Service/StudyProgramService";
+    import type { Option } from "../../Models/Option";
+    import { page } from "$app/state";
 
     let showModal = $state(false)
     let loaded = $state(false)
@@ -30,40 +30,30 @@
     }
 
     const handleShowJobOfferModal = (offer: JobOffer) => {
-        showModal = true
-        selectedOffer = offer
-        pushState("?id=" + offer.id, {})
-    }
+        showModal = true;
+        selectedOffer = offer;
+        goto("?id=" + offer.id, { shallow: true });
+    };
 
     const handleCloseJobOfferModal = () => {
-        showModal = false
-        pushState("/emplois", {})
-    }
+        showModal = false;
+        goto("/emplois", { shallow: true });
+    };
 
-    let jobOffers: JobOffer[] = $state([])
-    let filteredOffers: JobOffer[] = $state([])
-
-    let programOptions: Option[] = $state([])
-    let selectedPrograms: Option[] = $state([])
-
-    let scheduleOption: Option[] = $state([])
-    let selectedSchedule: Option[] = $state([])
+    let jobOffers: JobOffer[] = $state([]);
+    let filteredOffers: JobOffer[] = $state([]);
+    let programOptions: Option[] = $state([]);
+    let selectedPrograms: Option[] = $state([]);
+    let scheduleOption: Option[] = $state([]);
+    let selectedSchedule: Option[] = $state([]);
 
     $effect(() => {
         filteredOffers = jobOffers.filter((offer) => {
-            const progToFilterId = selectedPrograms[0]?.value
-            const matchesPrograms =
-                selectedPrograms.length === 0 ||
-                offer.studyPrograms?.some(
-                    (x) => x.id === progToFilterId || x.id === allProgramsId,
-                )
+            const progToFilterId = selectedPrograms[0]?.value;
+            const matchesPrograms = selectedPrograms.length === 0 || offer.studyPrograms?.some((x) => x.id === progToFilterId || x.id === allProgramsId);
+            const schedulesToFilterId = selectedSchedule[0]?.value;
+            const matchesSchedules = selectedSchedule.length === 0 || offer.employmentSchedules?.some((x) => x.id === schedulesToFilterId);
 
-            const schedulesToFilterId = selectedSchedule[0]?.value
-            const matchesSchedules =
-                selectedSchedule.length === 0 ||
-                offer.employmentSchedules?.some(
-                    (x) => x.id === schedulesToFilterId,
-                )
             // retourne la combinaison des deux filtres, si les deux sont appliqués, sinon retourne le filtre qui est appliqué
             return matchesPrograms && matchesSchedules
         })
@@ -193,7 +183,7 @@
                     bind:selected={selectedSchedule as any}
                 />
                 <Button
-                    onClick={() => (showFilterModal = false)}
+                    onClick={() => showFilterModal = false}
                     text="Confirmer"
                 />
             </div>

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { goto } from "$app/navigation"
-    import { currentUser, isLoggedIn } from "$lib"
+    import { currentUser, isLoggedIn } from "#lib"
     import { onMount } from "svelte"
     import Button from "../../Components/Inputs/Button.svelte"
     import type { User } from "../../Models/User"

@@ -1,4 +1,4 @@
-import { enterprises } from "$lib"
+import { enterprises } from "#lib"
 import type { Enterprise } from "../Models/Enterprise"
 import type { User } from "../Models/User"
 import { GET, POST, PUT } from "../ts/server"

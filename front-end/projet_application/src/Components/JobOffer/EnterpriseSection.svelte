@@ -7,7 +7,7 @@
         fetchEnterprises,
         fetchCurrentUserEnterprise,
     } from "../../Service/EnterpriseService"
-    import { currentUser } from "$lib"
+    import { currentUser } from "#lib"
     import EntrepriseDetails from "./EntrepriseDetails.svelte"
     import CreateEditEnterprisePartialForm from "./CreateEditEnterprisePartialForm.svelte"
     interface Props {

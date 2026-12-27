@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { page } from "$app/state"
-    import { env } from "$env/dynamic/public"
+    import { page } from "$app/state";
+    import { PUBLIC_PUBLIC_MEASUREMENT_ID } from '$app/env/public';
 
-    const measurementId: string | undefined = env.PUBLIC_PUBLIC_MEASUREMENT_ID
+    const measurementId: string | undefined = PUBLIC_PUBLIC_MEASUREMENT_ID;
 
     $effect(() => {
         if (typeof gtag === "undefined") {

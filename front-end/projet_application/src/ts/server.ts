@@ -1,18 +1,16 @@
-import { env } from "$env/dynamic/public"
-import { InvalidDataError } from "../CustomError/invalidDataError"
+import { PUBLIC_BASE_URL } from "$app/env/public";
+import { InvalidDataError } from "../CustomError/invalidDataError";
 
 export async function GET<T>(url: string, redirectToLoginOn401?: boolean): Promise<T> {
     try {
+        const response = await fetch(`${PUBLIC_BASE_URL}${url}`, { credentials: "include" });
+        const data = await handleResponse<T>(response, redirectToLoginOn401);
 
-        const response = await fetch(`${env.PUBLIC_BASE_URL}${url}`, {
-            credentials: "include"
-        })
+        return data as T;
+    } catch(error) {
+        console.error("Error fetching:", error);
 
-        const data = await handleResponse<T>(response, redirectToLoginOn401)
-        return data as T
-    } catch (error) {
-        console.error("Error fetching:", error)
-        throw error
+        throw error;
     }
 }
 
@@ -21,46 +19,44 @@ export async function POST<T, T1>(url: string, body: T, redirectToLoginOn401?: b
 
     try {
 
-        response = await fetch(`${env.PUBLIC_BASE_URL}${url}`, {
+        response = await fetch(`${PUBLIC_BASE_URL}${url}`, {
             method: "POST",
             credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(body),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        });
 
-        })
+        const data = await handleResponse<T1>(response, redirectToLoginOn401);
 
-        const data = await handleResponse<T1>(response, redirectToLoginOn401)
-        return { data: data as T1 }
-    } catch (error: any) {
-        console.error("Error posting:", error)
-        error.name = response?.status
-        throw error
+        return { data: data as T1 };
+    } catch(error: any) {
+        console.error("Error posting:", error);
+        error.name = response?.status;
+
+        throw error;
     }
 }
 
 export async function DELETE(url: string): Promise<void> {
     try {
-        const response = await fetch(`${env.PUBLIC_BASE_URL}${url}`, {
+        const response = await fetch(`${PUBLIC_BASE_URL}${url}`, {
             method: "DELETE",
             credentials: "include",
-            headers: {
-                "Content-Type": "application/json",
+            headers: { "Content-Type": "application/json" }
+        });
 
-            },
-        })
-        await handleResponse(response)
-    } catch (error: any) {
-        console.error("Error deleting:", error)
-        throw error
+        await handleResponse(response);
+    } catch(error: any) {
+        console.error("Error deleting:", error);
+
+        throw error;
     }
 }
 
 export async function PUT<T, T1>(url: string, body: T, redirectToLoginOn401?: boolean): Promise<{ data: T1 }> {
     try {
 
-        var response = await fetch(`${env.PUBLIC_BASE_URL}${url}`, {
+        var response = await fetch(`${PUBLIC_BASE_URL}${url}`, {
             method: "PUT",
             credentials: "include",
             headers: {
@@ -80,7 +76,7 @@ export async function PUT<T, T1>(url: string, body: T, redirectToLoginOn401?: bo
 
 export async function PATCH<T>(url: string, body: T): Promise<void> {
     try {
-        const response = await fetch(`${env.PUBLIC_BASE_URL}${url}`, {
+        const response = await fetch(`${PUBLIC_BASE_URL}${url}`, {
             method: "PATCH",
             credentials: "include",
             headers: {
@@ -115,5 +111,5 @@ async function handleResponse<T>(response: Response, redirectToLoginOn401: boole
             throw new Error(`Error: ${response.status} - ${response.statusText}`)
         }
     }
-    return response.status == 204 ? undefined as T : (await response.json()) as T
+    return response.status == 204 ? undefined as T : await response.json() as T;
 }

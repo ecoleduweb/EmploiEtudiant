@@ -1,7 +1,7 @@
 <script lang="ts">
     import { goto } from "$app/navigation"
     import { onMount } from "svelte"
-    import { isLoggedIn, currentUser } from "$lib" // La variable writable de login.
+    import { isLoggedIn, currentUser } from "#lib" // La variable writable de login.
     import { GET, POST } from "../../ts/server"
     import { Hamburger } from "svelte-hamburgers"
     import type { User } from "../../Models/User"
