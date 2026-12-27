@@ -3,7 +3,7 @@
     import Button from "../../Components/Inputs/Button.svelte";
     import Link from "../../Components/Inputs/Link.svelte";
     import type { Register } from "../../Models/Register.ts";
-    import { POST } from "../../ts/server";
+    import { POST } from "../../ts/api";
     import { PUBLIC_RECAPTCHA_KEY } from '$app/env/public';
     import { logIn } from "../../lib/tokenLib";
     import Popup from "../../Components/Common/Popup.svelte";
@@ -36,11 +36,11 @@
         popupEnabled = false
     }
 
-    let key = PUBLIC_RECAPTCHA_KEY;
+    let key = PUBLIC_RECAPTCHA_KEY ?? "";
     let token = $state("");
 
     const doRecaptcha = async () => {
-        return new Promise((resolve) => {
+        return new Promise<string>((resolve) => {
             grecaptcha.ready(() => {
                 grecaptcha
                     .execute(key, { action: "submit" })

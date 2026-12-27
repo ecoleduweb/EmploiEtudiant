@@ -1,6 +1,6 @@
 import type { StudyProgram } from "../Models/StudyProgram"
 import type { Option } from "../Models/Option"
-import { GET } from "../ts/server"
+import { GET } from "../ts/api"
 
 export const fetchStudyPrograms = async (): Promise<StudyProgram[]> => {
   return await GET<StudyProgram[]>("/studyProgram/all")

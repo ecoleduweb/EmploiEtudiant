@@ -1,8 +1,10 @@
 {
     "extends": "$app/tsconfig",
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
     "compilerOptions": {
         "sourceMap": true,
-        "strict": true
+        "strict": true,
+        "types": ["$app/types", "gtag.js", "grecaptcha"]
     },
     "include": [
         "src",

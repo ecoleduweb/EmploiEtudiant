@@ -1,6 +1,6 @@
 <script lang="ts">
     import "../../styles/global.css"
-    import { POST, PUT } from "../../ts/server"
+    import { POST, PUT } from "../../ts/api"
     import { onMount } from "svelte"
     import Modal from "../../Components/Common/Modal.svelte"
     import Button from "../../Components/Inputs/Button.svelte"

@@ -7,7 +7,7 @@
     import * as yup from "yup"
     import { extractErrors } from "../../ts/utils"
     import type { ForgotPassword } from "../../Models/ForgotPassword.ts"
-    import { POST } from "../../ts/server"
+    import { POST } from "../../ts/api"
     import Popup from "../../Components/Common/Popup.svelte"
     const schema = yup.object().shape({
         email: yup

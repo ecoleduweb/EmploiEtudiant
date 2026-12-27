@@ -1,7 +1,7 @@
 <script lang="ts">
     import "../../styles/global.css"
     import { onMount } from "svelte"
-    import { GET } from "../../ts/server"
+    import { GET } from "../../ts/api"
     import type { User } from "../../Models/User"
     import EditUser from "../../Components/Utilisateur/EditUser.svelte"
     import UtilisateurRow from "../../Components/Utilisateur/UtilisateurRow.svelte"

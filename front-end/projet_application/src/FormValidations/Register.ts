@@ -36,7 +36,7 @@ export const registerTemplate = {
 export const validateRegisterForm = (handleSubmit: (values: Register) => void, register: Register) => {
     return createForm<any>({
         initialValues: { ...register },
-        extend: [validator({ schema })],
+        extend: [validator({ schema: schema as yup.AnyObjectSchema })],
         onSubmit: (values) => handleSubmit(values as Register),
     });
 }

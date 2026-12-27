@@ -2,7 +2,7 @@
     import { goto } from "$app/navigation"
     import { onMount } from "svelte"
     import { isLoggedIn, currentUser } from "#lib" // La variable writable de login.
-    import { GET, POST } from "../../ts/server"
+    import { GET, POST } from "../../ts/api"
     import { Hamburger } from "svelte-hamburgers"
     import type { User } from "../../Models/User"
 

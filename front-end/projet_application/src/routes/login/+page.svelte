@@ -5,7 +5,7 @@
     import Button from "../../Components/Inputs/Button.svelte"
     import Link from "../../Components/Inputs/Link.svelte"
     import type { Login } from "../../Models/Login"
-    import { POST } from "../../ts/server"
+    import { POST } from "../../ts/api"
     import * as yup from "yup"
     import { extractErrors } from "../../ts/utils"
     import { logIn } from "../../lib/tokenLib"
@@ -45,7 +45,7 @@
                         false,
                     )
                     await logIn(response.data)
-                } catch (err) {
+                } catch (err: any) {
                     if (err.name == 403) {
                         errors = {
                             email: "",
@@ -61,7 +61,7 @@
                     password: "Courriel ou mot de passe invalide",
                 }
             }
-        } catch (err) {
+        } catch (err: any) {
             errors = extractErrors(err)
         }
     }

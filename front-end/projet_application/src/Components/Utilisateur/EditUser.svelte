@@ -2,7 +2,7 @@
     import Modal from "../Common/Modal.svelte"
     import type { User } from "../../Models/User"
     import Button from "../Inputs/Button.svelte"
-    import { DELETE, PUT } from "../../ts/server"
+    import { DELETE, PUT } from "../../ts/api"
 
     export let user: User
     export let onCloseModal: () => void
