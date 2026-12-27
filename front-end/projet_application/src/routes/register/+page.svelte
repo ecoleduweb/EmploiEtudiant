@@ -1,17 +1,15 @@
 <script lang="ts">
-    import "../../styles/global.css"
-    import Button from "../../Components/Inputs/Button.svelte"
-    import Link from "../../Components/Inputs/Link.svelte"
-    import type { Register } from "../../Models/Register.ts"
-    import { POST } from "../../ts/server"
-    import { env } from "$env/dynamic/public"
-    import { logIn } from "../../lib/tokenLib"
-    import Popup from "../../Components/Common/Popup.svelte"
-    import type { User } from "../../Models/User"
-    import {
-        validateRegisterForm,
-        registerTemplate,
-    } from "../../FormValidations/Register"
+    import "../../styles/global.css";
+    import Button from "../../Components/Inputs/Button.svelte";
+    import Link from "../../Components/Inputs/Link.svelte";
+    import type { Register } from "../../Models/Register.ts";
+    import { POST } from "../../ts/api";
+    import { PUBLIC_RECAPTCHA_KEY } from '$app/env/public';
+    import { logIn } from "../../lib/tokenLib";
+    import Popup from "../../Components/Common/Popup.svelte";
+    import type { User } from "../../Models/User";
+    import { validateRegisterForm, registerTemplate } from "../../FormValidations/Register";
+
     const handleSubmit = async (values: Register) => {
         try {
             const captchaToken = await doRecaptcha()
@@ -31,22 +29,18 @@
         }
     }
 
-    const { form, errors } = validateRegisterForm(
-        handleSubmit,
-        registerTemplate.generate(),
-    )
-
-    let popupEnabled = $state(false)
+    const { form, errors } = validateRegisterForm(handleSubmit, registerTemplate.generate());
+    let popupEnabled = $state(false);
 
     const closePopup = () => {
         popupEnabled = false
     }
 
-    let key = env.PUBLIC_RECAPTCHA_KEY
-    let token = $state("")
+    let key = PUBLIC_RECAPTCHA_KEY ?? "";
+    let token = $state("");
 
     const doRecaptcha = async () => {
-        return new Promise((resolve) => {
+        return new Promise<string>((resolve) => {
             grecaptcha.ready(() => {
                 grecaptcha
                     .execute(key, { action: "submit" })
@@ -142,9 +136,8 @@
         {/if}
 
         <div class="form-inputs form-submit">
-            <div class="form-buttons">
-                <Link text="Retour" href="/" />
-            </div>
+            <div class="form-buttons"><Link text="Retour" href="/" /></div>
+
             <div class="form-buttons">
                 <Button
                     cssId="submitButton"
@@ -160,7 +153,7 @@
         <Popup
             approbationMessage="Le captcha à échoué."
             handleApproveClick={closePopup}
-        ></Popup>
+        />
     {/if}
 </div>
 

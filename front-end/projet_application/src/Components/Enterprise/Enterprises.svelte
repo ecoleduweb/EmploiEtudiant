@@ -1,7 +1,7 @@
 <script lang="ts">
     import Modal from "../Common/Modal.svelte"
     import type { Enterprise } from "../../Models/Enterprise"
-    import { GET } from "../../ts/server"
+    import { GET } from "../../ts/api"
     import { onMount } from "svelte"
     import type { City } from "../../Models/City"
     interface Props {

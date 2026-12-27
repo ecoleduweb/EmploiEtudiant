@@ -12,7 +12,7 @@
     import { upsertEnterprise } from "../../Service/EnterpriseService"
     import { fetchUsersAsOptions } from "../../Service/UserService"
     import LoadingSpinner from "../Common/LoadingSpinner.svelte"
-    import { currentUser } from "$lib"
+    import { currentUser } from "#lib"
 
     type Props = {
         enterpriseToEdit?: Enterprise

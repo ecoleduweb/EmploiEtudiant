@@ -1,6 +1,6 @@
 <!-- TableDashboard.svelte -->
 <script lang="ts">
-    import { currentUser } from "$lib"
+    import { currentUser } from "#lib"
     import type { JobOffer } from "../../Models/Offre"
     import OfferRow from "./OfferRow.svelte"
 

@@ -6,7 +6,7 @@
     import type { ResetPassword } from "../../Models/ResetPassword"
     import * as yup from "yup"
     import { extractErrors } from "../../ts/utils"
-    import { POST } from "../../ts/server"
+    import { POST } from "../../ts/api"
     import { page } from "$app/state"
     import { goto } from "$app/navigation"
     import Popup from "../../Components/Common/Popup.svelte"

@@ -1,6 +1,6 @@
 import type { User } from "../Models/User"
 import type { Option } from "../Models/Option"
-import { GET } from "../ts/server"
+import { GET } from "../ts/api"
 
 export const fetchUsers = async () => {
   return await GET<User[]>("/user/all")

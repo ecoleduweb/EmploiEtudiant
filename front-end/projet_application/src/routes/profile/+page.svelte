@@ -1,10 +1,10 @@
 <script lang="ts">
     import { goto } from "$app/navigation"
-    import { currentUser, isLoggedIn } from "$lib"
+    import { currentUser, isLoggedIn } from "#lib"
     import { onMount } from "svelte"
     import Button from "../../Components/Inputs/Button.svelte"
     import type { User } from "../../Models/User"
-    import { PUT } from "../../ts/server"
+    import { PUT } from "../../ts/api"
     import CreateEditEnterprise from "../../Components/Enterprise/CreateEditEnterprise.svelte"
     import { fetchCurrentUserEnterprise } from "../../Service/EnterpriseService"
     import type { Enterprise } from "../../Models/Enterprise"

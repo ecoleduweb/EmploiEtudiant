@@ -4,36 +4,23 @@
         WhatsApp,
         X,
         Email,
-        //@ts-ignore
-    } from "svelte-share-buttons-component"
-    import { env } from "$env/dynamic/public"
+    //@ts-ignore
+     } from "svelte-share-buttons-component";
 
-    interface Props {
-        title: string
-    }
+    import { PUBLIC_MESSENGER_APP_ID } from '$app/env/public';
 
-    const appId = env.PUBLIC_MESSENGER_APP_ID
+    interface Props { title: string }
 
-    let { title }: Props = $props()
+    const appId = PUBLIC_MESSENGER_APP_ID;
+    let { title }: Props = $props();
+    const shareUrl = $derived(window.location.href);
+    let isIOS = $derived(typeof navigator !== "undefined" && (/iPad|iPhone|iPod/).test(navigator.userAgent));
 
-    const shareUrl = $derived(window.location.href)
+    let smsHref = $derived(isIOS
+        ? `sms:&body=${encodeURIComponent(shareUrl)}`
+        : `sms:?body=${encodeURIComponent(shareUrl)}`);
 
-    let isIOS = $derived(
-        typeof navigator !== "undefined" &&
-            /iPad|iPhone|iPod/.test(navigator.userAgent),
-    )
-
-    let smsHref = $derived(
-        isIOS
-            ? `sms:&body=${encodeURIComponent(shareUrl)}`
-            : `sms:?body=${encodeURIComponent(shareUrl)}`,
-    )
-    const isOnMobile = $derived(
-        typeof navigator !== "undefined" &&
-            /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-                navigator.userAgent,
-            ),
-    )
+    const isOnMobile = $derived(typeof navigator !== "undefined" && (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i).test(navigator.userAgent));
 
     let messengerShareLink = $derived(
         isOnMobile
@@ -51,21 +38,10 @@
 
 <div class="shareInlineBlock">
     <div class="shareGrid">
-        <div class="shareCell">
-            <WhatsApp url={shareUrl} {text} />
-        </div>
-
-        <div class="shareCell">
-            <LinkedIn url={shareUrl} />
-        </div>
-
-        <div class="shareCell">
-            <X url={shareUrl} {text} />
-        </div>
-
-        <div class="shareCell">
-            <Email subject={title} body={textWithUrl} />
-        </div>
+        <div class="shareCell"><WhatsApp url={shareUrl} text={text} /></div>
+        <div class="shareCell"><LinkedIn url={shareUrl} /></div>
+        <div class="shareCell"><X url={shareUrl} text={text} /></div>
+        <div class="shareCell"><Email subject={title} body={textWithUrl} /></div>
 
         <a
             class="shareCell messengerItem"
@@ -83,7 +59,7 @@
             >
                 <path
                     d="M12 2C6.477 2 2 6.145 2 11.259c0 2.821 1.323 5.338 3.405 7.01V21l2.933-1.608C9.234 19.783 10.594 20 12 20c5.523 0 10-4.145 10-9.259S17.523 2 12 2zm1.006 12.57l-2.545-2.716-4.97 2.716 5.472-5.81 2.602 2.716 4.913-2.716-5.472 5.81z"
-                />
+                ></path>
             </svg>
         </a>
 
@@ -102,7 +78,7 @@
                 >
                     <path
                         d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"
-                    />
+                    ></path>
                 </svg>
             </a>
         {/if}

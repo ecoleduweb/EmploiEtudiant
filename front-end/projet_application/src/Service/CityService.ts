@@ -1,6 +1,6 @@
 import type { City } from "../Models/City";
 import type { Option } from "../Models/Option";
-import { GET } from "../ts/server";
+import { GET } from "../ts/api";
 
 const getCities = async (): Promise<City[]> => {
   let cityData: any;

@@ -7,15 +7,11 @@ import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import { ATTR_SERVICE_NAME } from '@opentelemetry/semantic-conventions';
 import { resourceFromAttributes } from '@opentelemetry/resources';
-import { env } from "$env/dynamic/public";
+import { PUBLIC_TRACE_URL, PUBLIC_APPLICATION_NAME } from '$app/env/public';
 
-const TRACE_URL = env.PUBLIC_TRACE_URL;
-const APPLICATION_NAME = env.PUBLIC_APPLICATION_NAME;
-
-const exporter = new OTLPTraceExporter({
-    url: TRACE_URL,
-    headers: {},
-});
+const TRACE_URL = PUBLIC_TRACE_URL;
+const APPLICATION_NAME = PUBLIC_APPLICATION_NAME;
+const exporter = new OTLPTraceExporter({ url: TRACE_URL, headers: {} });
 
 const provider = new WebTracerProvider({
     resource: resourceFromAttributes({

@@ -4,7 +4,7 @@
     import { goto } from "$app/navigation"
     import LoadingSpinner from "../Components/Common/LoadingSpinner.svelte"
     import TableEmplois from "../Components/JobOffer/TableOffer.svelte"
-    import { GET } from "../ts/server"
+    import { GET } from "../ts/api"
     import { onMount } from "svelte"
     import type { JobOffer } from "../Models/Offre"
 

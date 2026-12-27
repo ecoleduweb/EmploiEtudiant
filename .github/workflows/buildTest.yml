@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20" # or any other version you want
+          node-version: "24"
 
       - name: Install front-end dependencies
         run: npm ci

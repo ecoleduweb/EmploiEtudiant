@@ -1,6 +1,6 @@
 import { InvalidDataError } from "../CustomError/invalidDataError"
 import type { JobOffer } from "../Models/Offre"
-import { DELETE, GET, POST, PUT } from "../ts/server"
+import { DELETE, GET, POST, PUT } from "../ts/api"
 
 export const fetchJobOffers = async (): Promise<JobOffer[]> => {
   return await GET<JobOffer[]>("/jobOffer/all")

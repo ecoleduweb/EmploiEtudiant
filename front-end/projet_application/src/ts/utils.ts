@@ -1,5 +1,5 @@
 import type { ErrorResponse } from "../Models/ErrorResponse"
-import { POST } from "./server"
+import { POST } from "./api"
 import striptags from "striptags";
 
 export const extractErrors = (err: ErrorResponse | any) => {
